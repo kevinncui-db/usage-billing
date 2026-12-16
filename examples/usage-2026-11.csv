@@ -1,0 +1,11 @@
+account_id,metric,quantity,recorded_at
+acct_1042,api_calls,182340,2026-11-07T00:00:00Z
+acct_1042,api_calls,141205,2026-11-21T00:00:00Z
+acct_1042,storage_gb_months,118,2026-11-30T23:59:59Z
+acct_1042,seats,12,2026-11-30T23:59:59Z
+acct_2201,api_calls,8450,2026-11-15T00:00:00Z
+acct_2201,storage_gb_months,2,2026-11-30T23:59:59Z
+acct_2201,seats,2,2026-11-30T23:59:59Z
+acct_3307,api_calls,6120000,2026-11-30T23:59:59Z
+acct_3307,storage_gb_months,1840,2026-11-30T23:59:59Z
+acct_3307,seats,96,2026-11-30T23:59:59Z
