@@ -10,7 +10,7 @@ from pathlib import Path
 
 from billing.invoice import Invoice, build_invoice
 from billing.plans import get_plan
-from billing.usage import load_usage_csv, totals_for_account
+from billing.usage import UsageError, load_usage_csv, totals_for_account
 
 
 def render_text(invoice: Invoice) -> str:
@@ -37,7 +37,11 @@ def main(argv: list[str] | None = None) -> int:
     invoice.add_argument("--tax-rate", type=Decimal, default=Decimal("0"))
     args = parser.parse_args(argv)
 
-    events = load_usage_csv(args.usage)
+    try:
+        events = load_usage_csv(args.usage)
+    except UsageError as err:
+        print(err, file=sys.stderr)
+        return 2
     result = build_invoice(args.account, get_plan(args.plan), args.period, totals_for_account(events, args.account), args.tax_rate)
     print(render_text(result))
     return 0
