@@ -45,7 +45,22 @@ def build_invoice(account_id: str, plan: Plan, period: str, usage_totals: dict[s
     invoice.lines.append(InvoiceLine(f"{plan.name} plan, {period}", 1, plan.monthly_fee, plan.monthly_fee))
     for metric in METRICS:
         overage = max(0, usage_totals.get(metric, 0) - plan.included_units[metric])
-        if overage:
+        if not overage:
+            continue
+        description = f"{metric} over {plan.included_units[metric]:,} included"
+        tiers = plan.overage_tiers.get(metric)
+        if not tiers:
             unit_price = plan.overage_unit_price[metric]
-            invoice.lines.append(InvoiceLine(f"{metric} over {plan.included_units[metric]:,} included", overage, unit_price, to_cents(unit_price * overage)))
+            invoice.lines.append(InvoiceLine(description, overage, unit_price, to_cents(unit_price * overage)))
+            continue
+        remaining = overage
+        for n, tier in enumerate(tiers, start=1):
+            quantity = remaining if tier.up_to is None else min(remaining, tier.up_to)
+            if quantity:
+                invoice.lines.append(InvoiceLine(f"{description} (tier {n})", quantity, tier.unit_price, to_cents(tier.unit_price * quantity)))
+            remaining -= quantity
+            if not remaining:
+                break
+        if remaining:
+            raise ValueError(f"{plan.id} {metric} overage tiers do not cover {remaining:,} units; the last tier must be unbounded")
     return invoice

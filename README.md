@@ -2,6 +2,8 @@
 
 Turns metered usage events into monthly invoices for three plans (Starter, Team, Enterprise):
 a flat platform fee plus per-unit overage above each plan's included API calls, storage, and seats.
+Overage can be priced in tiers per metric (Enterprise API calls: first 1,000,000 over the allowance
+at $0.0008, the rest at $0.0005); untiered metrics use a single flat overage price.
 
 ```bash
 python3 -m billing invoice --usage examples/usage-2026-11.csv --account acct_1042 --plan team --period 2026-11 --tax-rate 0.0825
